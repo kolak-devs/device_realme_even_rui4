@@ -125,11 +125,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     libutilscallstack.vendor
-
-# Doze
-PRODUCT_PACKAGES += \
-    OplusDoze
-
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
