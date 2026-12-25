@@ -53,6 +53,9 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.oplus.hardware.commondcs@1.0',
         'vendor.oplus.hardware.performance@1.0',
     ): lib_fixup_odm_suffix,
+    (
+        'libmnl',
+    ): lambda lib, *args: 'libmnl-mtk',
 }
 
 
