@@ -523,8 +523,7 @@
 
     <bool name="config_sf_slowBlur">false</bool>
 
-     <!-- Whether WM DisplayContent supports high performance transitions
-         (lower-end devices may want to disable) -->
-    <bool name="config_deviceSupportsHighPerfTransitions">false</bool>
-    
+    <!-- If true, zram writeback is supported. -->
+    <bool name="config_zramWriteback">true</bool>
+
 </resources>
