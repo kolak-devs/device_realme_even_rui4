@@ -17,11 +17,12 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 # IMS-Vendor
 $(call inherit-product-if-exists, vendor/mediatek/ims/ims.mk)
 
-# Bcr
-$(call inherit-product, vendor/bcr/bcr.mk)
+# Speed profile services and wifi-service to reduce RAM and storage
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
-# Dolby
-$(call inherit-product, hardware/dolby/dolby.mk)
+# Inherit several Android Go Configurations (Beneficial for everyone, even on non-Go devices)
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
+PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/boot/boot-image-profile.txt
 
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -460,6 +461,12 @@ PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal@2.0.vendor
+
+# Speed up
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Launcher3QuickStep \
+    Settings \
+    SystemUI
 
 # Touch
 PRODUCT_PACKAGES += \
