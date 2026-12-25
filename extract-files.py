@@ -55,6 +55,7 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_odm_suffix,
     (
         'libmnl',
+        'libmnl-mtk',
     ): lambda lib, *args: 'libmnl-mtk',
 }
 
