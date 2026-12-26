@@ -9,7 +9,8 @@
  *    stock realme even companion library (libmtkcam_metastore_even.so) while
  *    keeping COMMON/DEVICE/AIDL lookups on the primary libmtkcam_metastore.so.
  * 2. Wraps constructCustStaticMetadata_PLATFORM_PROJECT_SENSOR_DRVNAME_EVEN_SHINETECH_MAIN_S5KJN103
- *    to expose native 50MP (8160x6144) JPEG output via 0xd0003 and 0xd001d.
+ *    to expose native 50MP (8160x6144) JPEG output via 0xd0003 and 0xd001d,
+ *    and RAW_SENSOR (32) output via 0xd001d for Pro mode DNG capture.
  * 3. Strips SYSTEM_CAMERA from Macro OV02B10 so Aperture and third-party camera
  *    apps can open it directly.
  *
@@ -114,13 +115,19 @@ static void wrapped_project_s5kjn103(void *meta) {
     _ZN5NSCam9IMetadata6updateEjRKNS0_6IEntryE(meta, TAG_SCALER_AVAIL_JPEG_SIZES, &ej);
     _ZN5NSCam9IMetadata6IEntryD1Ev(&ej);
 
-    /* Append JPEG (33) 8160x6144 OUTPUT (0) to 0xd001d (fmt, w, h, dir, min_dur_ns, stall_dur_ns) */
+    /* Append JPEG (33) 8160x6144 and RAW_SENSOR (32) OUTPUT (0) to 0xd001d
+     * (fmt, w, h, dir, min_dur_ns, stall_dur_ns) */
     IEntry e_1d = _ZNK5NSCam9IMetadata8entryForEji(meta, TAG_SCALER_AVAIL_CFG_WITH_DUR, 0);
     unsigned int c1d = _ZNK5NSCam9IMetadata6IEntry5countEv(&e_1d);
     if (c1d > 0 && (c1d % 6) == 0) {
-        long tuple[6] = { 33L, 8160L, 6144L, 0L, 100000000L, 100000000L };
-        for (int i = 0; i < 6; i++) {
-            _ZN5NSCam9IMetadata6IEntry9push_backERKlNS_9Type2TypeIlEE(&e_1d, &tuple[i]);
+        const long tuples[][6] = {
+            { 33L, 8160L, 6144L, 0L, 100000000L, 100000000L },
+            { 32L, 2040L, 1536L, 0L,  66666667L,  66666667L },
+        };
+        for (size_t t = 0; t < sizeof(tuples) / sizeof(tuples[0]); t++) {
+            for (int i = 0; i < 6; i++) {
+                _ZN5NSCam9IMetadata6IEntry9push_backERKlNS_9Type2TypeIlEE(&e_1d, &tuples[t][i]);
+            }
         }
         _ZN5NSCam9IMetadata6updateEjRKNS0_6IEntryE(meta, TAG_SCALER_AVAIL_CFG_WITH_DUR, &e_1d);
     }
