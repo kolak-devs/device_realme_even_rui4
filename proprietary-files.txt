@@ -611,6 +611,11 @@ vendor/lib64/libcamera2ndk_vendor.so
 vendor/lib64/libcamera_core_hwi.so
 vendor/lib64/libVDSuperPhotoAPI.so
 vendor/lib64/libvdsuperphoto.so
+vendor/lib64/libarcsoft_hdr_denoise_api.so
+vendor/lib64/libarcsoft_hdr_couple_api.so
+vendor/lib64/libarcsoft_low_light_hdr.so
+vendor/lib64/libarcsoft_high_dynamic_range.so
+vendor/lib64/libarcsoft_smart_denoise.so
 vendor/lib64/libcameracustom.eis.so
 vendor/lib64/libcameracustom.plugin.so
 vendor/lib64/libcameracustom.so
