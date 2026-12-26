@@ -70,10 +70,12 @@ on property:sys.boot_completed=1
     write /proc/sys/vm/vfs_cache_pressure 100
     write /proc/sys/vm/dirty_background_ratio 5
     write /proc/sys/vm/dirty_ratio 15
+    write /proc/sys/vm/watermark_boost_factor 0
     write /sys/kernel/mm/swap/vma_ra_enabled false
 
     # Runtime FS tuning
-    write /sys/block/mmcblk0/queue/iostats 1
+    write /sys/block/mmcblk0/queue/iostats 0
+    write /sys/block/mmcblk0/queue/rq_affinity 2
     write /sys/block/mmcblk0/queue/read_ahead_kb 128
     write /sys/block/mmcblk0/queue/nr_requests 128
     write /sys/block/dm-0/queue/read_ahead_kb 128
@@ -103,6 +105,16 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/foreground/cpu.uclamp.min 0
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
 
+    # foreground_window
+    write /dev/cpuctl/foreground_window/cpu.uclamp.max max
+    write /dev/cpuctl/foreground_window/cpu.uclamp.min 0
+    write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
+
+    # dex2oat
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 80
+    write /dev/cpuctl/dex2oat/cpu.uclamp.min 0
+    write /dev/cpuctl/dex2oat/cpu.uclamp.latency_sensitive 0
+
     # top-app
     write /dev/cpuctl/top-app/cpu.uclamp.max max
     write /dev/cpuctl/top-app/cpu.uclamp.min 45
@@ -121,6 +133,8 @@ on property:sys.boot_completed=1
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
 
-    # Uclamp tuning
+    # Scheduler & Uclamp tuning (6.6 EAS + BORE)
+    write /proc/sys/kernel/sched_schedstats 0
+    write /proc/sys/kernel/sched_energy_aware 1
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 96
     write /proc/sys/kernel/sched_util_clamp_min 128
