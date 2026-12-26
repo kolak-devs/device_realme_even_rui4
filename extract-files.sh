@@ -114,6 +114,33 @@ if old in data:
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "android.hardware.graphics.common-V4-ndk.so" "android.hardware.graphics.common-V7-ndk.so" "${2}"
             ;;
+        vendor/lib64/libmtkcam_metastore.so)
+            [ "$2" = "" ] && return 0
+            grep -q "libmtkcam_metastore_even_shim.so" "${2}" || "${PATCHELF}" --add-needed "libmtkcam_metastore_even_shim.so" "${2}"
+            # Route dlsym() through libmtkcam_metastore_even_shim.so's mydls()
+            # and clear its @LIBC version tag to VER_NDX_GLOBAL (1).
+            python3 -c '
+import struct, sys
+p = sys.argv[1]
+data = bytearray(open(p, "rb").read())
+e_shoff = struct.unpack_from("<Q", data, 40)[0]
+e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", data, 58)
+shdrs = [struct.unpack_from("<IIQQQQIIQQ", data, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+shstr_off = shdrs[e_shstrndx][4]
+def get_name(off):
+    return data[shstr_off + off:data.index(b"\x00", shstr_off + off)].decode()
+secs = {get_name(s[0]): s for s in shdrs}
+dynsym, dynstr, versym = secs[".dynsym"], secs[".dynstr"], secs.get(".gnu.version")
+sym_off, sym_sz, sym_entsz, str_off = dynsym[4], dynsym[5], dynsym[9], dynstr[4]
+for i in range(sym_sz // sym_entsz):
+    st_name = struct.unpack_from("<I", data, sym_off + i * sym_entsz)[0]
+    if data[str_off + st_name:data.index(b"\x00", str_off + st_name)] == b"dlsym":
+        data[str_off + st_name:str_off + st_name + 5] = b"mydls"
+        if versym:
+            struct.pack_into("<H", data, versym[4] + i * 2, 1)
+open(p, "wb").write(data)
+' "${2}"
+            ;;
         vendor/lib64/libmtkcam_featurepolicy.so)
             [ "$2" = "" ] && return 0
             # evaluateCaptureConfiguration()

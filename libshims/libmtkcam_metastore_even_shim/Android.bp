@@ -1,0 +1,18 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libmtkcam_metastore_even_shim",
+    srcs: [
+        "libmtkcam_metastore_even_shim.c",
+    ],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    compile_multilib: "64",
+    vendor: true,
+}
