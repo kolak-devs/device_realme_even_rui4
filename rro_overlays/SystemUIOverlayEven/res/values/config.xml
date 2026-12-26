@@ -16,17 +16,8 @@
 
     <!-- Whether to play turbulence noise after clicking the play button -->
     <bool name="config_turbulenceNoise">false</bool>
+    
+    <!-- Doze: does this device support STATE_DOZE?  -->
+    <bool name="doze_display_state_supported">true</bool>
 
-    <string name="config_frontBuiltInDisplayCutoutProtection" translatable="false">
-        M 332,44
-        a 28,28 0 1 0 56,0
-        a 28,28 0 1 0 -56,0
-        Z
-    </string>
-
-    <!-- ID for the camera of outer display that needs extra protection -->
-    <string name="config_protectedCameraId" translatable="false">1</string>
-
-    <!--  Flag to turn on the rendering of the above path or not  -->
-    <bool name="config_enableDisplayCutoutProtection">true</bool>
 </resources>
