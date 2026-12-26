@@ -197,3 +197,6 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 
 # Inherit the proprietary files
 include vendor/realme/even/BoardConfigVendor.mk
+
+# OplusCamera sepolicy
+-include packages/apps/OplusCamera/BoardConfigOplusCamera.mk
