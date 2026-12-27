@@ -173,6 +173,17 @@ with open('$2', 'r+b') as f:
         lib64/libem_support_jni.so)
             "${PATCHELF}" --add-needed "libjni_shim.so" "${2}"
             ;;
+        vendor/lib64/libdpframework.so)
+            # Skip LCEI_TILE_YSIZE mask abort in tile_tdr_isp_reg_to_dump (fixes >=2x video zoom crash)
+            python3 -c "
+with open('$2', 'r+b') as f:
+    f.seek(0xecabc)
+    orig = f.read(4)
+    if orig == b'\x42\x2e\x00\x54':
+        f.seek(0xecabc)
+        f.write(b'\x1f\x20\x03\xd5')
+"
+            ;;
         vendor/lib64/hw/android.hardware.thermal@2.0-impl.so)
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
             ;;
