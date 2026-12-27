@@ -208,13 +208,7 @@
         Z
         @left
     </string>
-    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">
-        M -25 0
-        L -25 86
-        L 25 86
-        L 25 0
-        Z
-    </string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation">@string/config_mainBuiltInDisplayCutout</string>
     
     <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
     <integer-array name="config_availableColorModes">
