@@ -21,7 +21,7 @@ PRODUCT_BRAND := realme
 PRODUCT_MODEL := even
 
 TARGET_BOOT_ANIMATION_RES := 720
-
+TARGET_FACE_UNLOCK_SUPPORTED := true
 PRODUCT_GMS_CLIENTID_BASE := android-realme
 
 # Build info - overridden at boot by init.cpp
